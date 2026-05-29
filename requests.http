@@ -1,0 +1,49 @@
+### Регистрация
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Тест",
+  "phone": "+79001112233",
+  "password": "1234"
+}
+
+### Вход
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "phone": "+79001112233",
+  "password": "1234"
+}
+
+### Поиск услуг
+GET http://localhost:8080/api/services/search?q=стрижка
+
+### Список услуг
+GET http://localhost:8080/api/services
+
+### Мастера для услуги (id=1)
+GET http://localhost:8080/api/masters?serviceId=1
+
+### Свободные слоты
+GET http://localhost:8080/api/slots?masterId=1&serviceId=1&date=2026-05-29
+
+### Записи клиента
+GET http://localhost:8080/api/appointments?phone=+79001234567
+
+### Создать запись
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "masterId": 1,
+  "clientName": "Тест",
+  "clientPhone": "+79001234567",
+  "date": "2026-05-30",
+  "time": "10:00"
+}
+
+### Отменить запись
+DELETE http://localhost:8080/api/appointments/1
